@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quotes App</title>
+</head>
+<body>
+    <h1>Quote of the moment</h1>
+    <p id="quote">Loading...</p>
+    <button onclick="fetchQuote()">Get New Quote</button>
+
+    <script>
+        async function fetchQuote() {
+            const res = await fetch('http://localhost:5000/quote');
+            const data = await res.json();
+            document.getElementById('quote').innerText = data.quote;
+        }
+        fetchQuote();
+    </script>
+</body>
+</html>
